@@ -1,0 +1,30 @@
+name: quality-check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Probar el código
+        uses: actions/checkout@v3
+
+      - name: Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Correr linter
+        run: flake8 .
+
+      - name: Constar compilación
+        run: python -m compileall .
+
+      - name: Correr pruebas con coverage
+        run: pytest --cov=. --cov-fail-under=80
